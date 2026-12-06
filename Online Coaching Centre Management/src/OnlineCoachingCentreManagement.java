@@ -1,7 +1,9 @@
+import java.util.ArrayList;
 import javax.swing.*;
 import java.awt.*;
 
 public class OnlineCoachingCentreManagement {
+    static ArrayList<String[]> students = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -50,7 +52,7 @@ public class OnlineCoachingCentreManagement {
         studentBtn.addActionListener(event -> {
 
             JFrame studentFrame = new JFrame("Student Registration");
-            studentFrame.setSize(500, 400);
+            studentFrame.setSize(500, 480);
             studentFrame.setLayout(null);
             studentFrame.setLocationRelativeTo(frame);
 
@@ -101,8 +103,62 @@ public class OnlineCoachingCentreManagement {
 
                 if (name.isEmpty() || id.isEmpty() || phone.isEmpty() || course.isEmpty()) {
                     JOptionPane.showMessageDialog(studentFrame, "Please fill all fields!");
+                }  else {
+                String[] student = {name, id, phone, course};
+                students.add(student);
+
+                JOptionPane.showMessageDialog(studentFrame, "Student Registered Successfully!");
+
+                nameField.setText("");
+                idField.setText("");
+                phoneField.setText("");
+                courseField.setText("");
+            }
+            });
+            JButton viewBtn = new JButton("View Students");
+            viewBtn.setBounds(150, 330, 180, 35);
+            studentFrame.add(viewBtn);
+
+            viewBtn.addActionListener(action -> {
+                StringBuilder list = new StringBuilder();
+
+                for (String[] student : students) {
+                    list.append("Name: ").append(student[0])
+                            .append("\nID: ").append(student[1])
+                            .append("\nPhone: ").append(student[2])
+                            .append("\nCourse: ").append(student[3])
+                            .append("\n----------------------\n");
+                }
+
+                if (students.isEmpty()) {
+                    JOptionPane.showMessageDialog(studentFrame, "No students registered yet!");
                 } else {
-                    JOptionPane.showMessageDialog(studentFrame, "Student Registered Successfully!");
+                    JOptionPane.showMessageDialog(studentFrame, list.toString());
+                }
+            });
+            JButton deleteBtn = new JButton("Delete Student");
+            deleteBtn.setBounds(150, 370, 180, 35);
+            studentFrame.add(deleteBtn);
+
+            deleteBtn.addActionListener(action -> {
+                String studentId = JOptionPane.showInputDialog(studentFrame, "Enter Student ID:");
+
+                if (studentId != null) {
+                    boolean found = false;
+
+                    for (int i = 0; i < students.size(); i++) {
+                        if (students.get(i)[1].equals(studentId)) {
+                            students.remove(i);
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (found) {
+                        JOptionPane.showMessageDialog(studentFrame, "Student Deleted Successfully!");
+                    } else {
+                        JOptionPane.showMessageDialog(studentFrame, "Student Not Found!");
+                    }
                 }
             });
 
