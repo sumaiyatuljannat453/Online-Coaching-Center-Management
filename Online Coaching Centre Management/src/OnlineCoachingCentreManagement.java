@@ -4,6 +4,7 @@ import java.awt.*;
 
 public class OnlineCoachingCentreManagement {
     static ArrayList<String[]> students = new ArrayList<>();
+    static ArrayList<String[]> courses = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -163,6 +164,74 @@ public class OnlineCoachingCentreManagement {
             });
 
             studentFrame.setVisible(true);
+        });
+        courseBtn.addActionListener(event -> {
+
+            JFrame courseFrame = new JFrame("Course Management");
+            courseFrame.setSize(500, 400);
+            courseFrame.setLayout(null);
+            courseFrame.setLocationRelativeTo(frame);
+
+            JLabel title = new JLabel("Course Management");
+            title.setBounds(130, 20, 250, 30);
+            title.setFont(new Font("Arial", Font.BOLD, 20));
+            courseFrame.add(title);
+            JLabel nameLabel = new JLabel("Course Name:");
+            nameLabel.setBounds(50, 90, 120, 30);
+            courseFrame.add(nameLabel);
+
+            JTextField courseNameField = new JTextField();
+            courseNameField.setBounds(180, 90, 200, 30);
+            courseFrame.add(courseNameField);
+
+            JLabel feeLabel = new JLabel("Course Fee:");
+            feeLabel.setBounds(50, 150, 120, 30);
+            courseFrame.add(feeLabel);
+
+            JTextField feeField = new JTextField();
+            feeField.setBounds(180, 150, 200, 30);
+            courseFrame.add(feeField);
+            JButton addBtn = new JButton("Add Course");
+            addBtn.setBounds(150, 220, 180, 35);
+            courseFrame.add(addBtn);
+
+            addBtn.addActionListener(action -> {
+                String name = courseNameField.getText();
+                String fee = feeField.getText();
+
+                if (name.isEmpty() || fee.isEmpty()) {
+                    JOptionPane.showMessageDialog(courseFrame, "Please fill all fields!");
+                } else {
+                    String[] course = {name, fee};
+                    courses.add(course);
+
+                    JOptionPane.showMessageDialog(courseFrame, "Course Added Successfully!");
+
+                    courseNameField.setText("");
+                    feeField.setText("");
+                }
+            });
+            JButton viewBtn = new JButton("View Courses");
+            viewBtn.setBounds(150, 280, 180, 35);
+            courseFrame.add(viewBtn);
+
+            viewBtn.addActionListener(action -> {
+                StringBuilder list = new StringBuilder();
+
+                for (String[] course : courses) {
+                    list.append("Course: ").append(course[0])
+                            .append("\nFee: ").append(course[1])
+                            .append("\n--------------------\n");
+                }
+
+                if (courses.isEmpty()) {
+                    JOptionPane.showMessageDialog(courseFrame, "No courses available!");
+                } else {
+                    JOptionPane.showMessageDialog(courseFrame, list.toString());
+                }
+            });
+
+            courseFrame.setVisible(true);
         });
 
         frame.setVisible(true);
