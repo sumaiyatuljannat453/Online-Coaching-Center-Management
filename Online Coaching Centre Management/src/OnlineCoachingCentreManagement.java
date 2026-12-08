@@ -5,6 +5,7 @@ import java.awt.*;
 public class OnlineCoachingCentreManagement {
     static ArrayList<String[]> students = new ArrayList<>();
     static ArrayList<String[]> courses = new ArrayList<>();
+    static ArrayList<String[]> teachers = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -232,6 +233,107 @@ public class OnlineCoachingCentreManagement {
             });
 
             courseFrame.setVisible(true);
+        });
+        teacherBtn.addActionListener(event -> {
+
+            JFrame teacherFrame = new JFrame("Teacher Management");
+            teacherFrame.setSize(500, 450);
+            teacherFrame.setLayout(null);
+            teacherFrame.setLocationRelativeTo(frame);
+
+            JLabel title = new JLabel("Teacher Management");
+            title.setBounds(120, 20, 280, 30);
+            title.setFont(new Font("Arial", Font.BOLD, 20));
+            teacherFrame.add(title);
+            JLabel nameLabel = new JLabel("Teacher Name:");
+            nameLabel.setBounds(50, 80, 120, 30);
+            teacherFrame.add(nameLabel);
+
+            JTextField teacherNameField = new JTextField();
+            teacherNameField.setBounds(180, 80, 200, 30);
+            teacherFrame.add(teacherNameField);
+
+            JLabel idLabel = new JLabel("Teacher ID:");
+            idLabel.setBounds(50, 130, 120, 30);
+            teacherFrame.add(idLabel);
+
+            JTextField teacherIdField = new JTextField();
+            teacherIdField.setBounds(180, 130, 200, 30);
+            teacherFrame.add(teacherIdField);
+
+            JLabel phoneLabel = new JLabel("Phone Number:");
+            phoneLabel.setBounds(50, 180, 120, 30);
+            teacherFrame.add(phoneLabel);
+
+            JTextField teacherPhoneField = new JTextField();
+            teacherPhoneField.setBounds(180, 180, 200, 30);
+            teacherFrame.add(teacherPhoneField);
+
+            JLabel subjectLabel = new JLabel("Subject:");
+            subjectLabel.setBounds(50, 230, 120, 30);
+            teacherFrame.add(subjectLabel);
+
+            JTextField subjectField = new JTextField();
+            subjectField.setBounds(180, 230, 200, 30);
+            teacherFrame.add(subjectField);
+            JButton addTeacherBtn = new JButton("Add Teacher");
+            addTeacherBtn.setBounds(150, 290, 180, 35);
+            teacherFrame.add(addTeacherBtn);
+
+            addTeacherBtn.addActionListener(action -> {
+
+                String name = teacherNameField.getText();
+                String id = teacherIdField.getText();
+                String phone = teacherPhoneField.getText();
+                String subject = subjectField.getText();
+
+                if (name.isEmpty() || id.isEmpty() ||
+                        phone.isEmpty() || subject.isEmpty()) {
+
+                    JOptionPane.showMessageDialog(teacherFrame,
+                            "Please fill all fields!");
+
+                } else {
+
+                    String[] teacher = {name, id, phone, subject};
+                    teachers.add(teacher);
+
+                    JOptionPane.showMessageDialog(teacherFrame,
+                            "Teacher Added Successfully!");
+
+                    teacherNameField.setText("");
+                    teacherIdField.setText("");
+                    teacherPhoneField.setText("");
+                    subjectField.setText("");
+                }
+            });
+            JButton viewTeacherBtn = new JButton("View Teachers");
+            viewTeacherBtn.setBounds(150, 340, 180, 35);
+            teacherFrame.add(viewTeacherBtn);
+
+            viewTeacherBtn.addActionListener(action -> {
+
+                StringBuilder list = new StringBuilder();
+
+                for (String[] teacher : teachers) {
+
+                    list.append("Name: ").append(teacher[0])
+                            .append("\nID: ").append(teacher[1])
+                            .append("\nPhone: ").append(teacher[2])
+                            .append("\nSubject: ").append(teacher[3])
+                            .append("\n----------------------\n");
+                }
+
+                if (teachers.isEmpty()) {
+                    JOptionPane.showMessageDialog(teacherFrame,
+                            "No teachers added yet!");
+                } else {
+                    JOptionPane.showMessageDialog(teacherFrame,
+                            list.toString());
+                }
+            });
+
+            teacherFrame.setVisible(true);
         });
 
         frame.setVisible(true);
