@@ -6,6 +6,7 @@ public class OnlineCoachingCentreManagement {
     static ArrayList<String[]> students = new ArrayList<>();
     static ArrayList<String[]> courses = new ArrayList<>();
     static ArrayList<String[]> teachers = new ArrayList<>();
+    static ArrayList<String[]> payments = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -335,7 +336,87 @@ public class OnlineCoachingCentreManagement {
 
             teacherFrame.setVisible(true);
         });
+        paymentBtn.addActionListener(event -> {
 
+            JFrame paymentFrame = new JFrame("Payment Management");
+            paymentFrame.setSize(500, 450);
+            paymentFrame.setLayout(null);
+            paymentFrame.setLocationRelativeTo(frame);
+
+            JLabel title = new JLabel("Payment Management");
+            title.setBounds(120, 20, 280, 30);
+            title.setFont(new Font("Arial", Font.BOLD, 20));
+            paymentFrame.add(title);
+
+            paymentFrame.setVisible(true);
+            JLabel idLabel = new JLabel("Student ID:");
+            idLabel.setBounds(50, 80, 120, 30);
+            paymentFrame.add(idLabel);
+
+            JTextField studentIdField = new JTextField();
+            studentIdField.setBounds(180, 80, 200, 30);
+            paymentFrame.add(studentIdField);
+
+            JLabel nameLabel = new JLabel("Student Name:");
+            nameLabel.setBounds(50, 130, 120, 30);
+            paymentFrame.add(nameLabel);
+
+            JTextField studentNameField = new JTextField();
+            studentNameField.setBounds(180, 130, 200, 30);
+            paymentFrame.add(studentNameField);
+
+            JLabel courseLabel = new JLabel("Course Name:");
+            courseLabel.setBounds(50, 180, 120, 30);
+            paymentFrame.add(courseLabel);
+
+            JTextField courseField = new JTextField();
+            courseField.setBounds(180, 180, 200, 30);
+            paymentFrame.add(courseField);
+
+            JLabel amountLabel = new JLabel("Amount:");
+            amountLabel.setBounds(50, 230, 120, 30);
+            paymentFrame.add(amountLabel);
+
+            JTextField amountField = new JTextField();
+            amountField.setBounds(180, 230, 200, 30);
+            paymentFrame.add(amountField);
+            JButton submitBtn = new JButton("Submit Payment");
+            submitBtn.setBounds(150, 290, 180, 35);
+            paymentFrame.add(submitBtn);
+
+            submitBtn.addActionListener(action -> {
+                String id = studentIdField.getText();
+                String name = studentNameField.getText();
+                String course = courseField.getText();
+                String amount = amountField.getText();
+
+                if (id.isEmpty() || name.isEmpty() || course.isEmpty() || amount.isEmpty()) {
+                    JOptionPane.showMessageDialog(paymentFrame, "Please fill all fields!");
+                } else {
+                    try {
+                        double paymentAmount = Double.parseDouble(amount);
+
+                        if (paymentAmount <= 0) {
+                            JOptionPane.showMessageDialog(paymentFrame, "Enter a valid amount!");
+                        } else {
+                            String[] payment = {id, name, course, amount};
+                            payments.add(payment);
+
+                            JOptionPane.showMessageDialog(paymentFrame, "Payment Submitted Successfully!");
+
+                            studentIdField.setText("");
+                            studentNameField.setText("");
+                            courseField.setText("");
+                            amountField.setText("");
+                        }
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(paymentFrame, "Enter a valid amount!");
+                    }
+                }
+            });
+            paymentFrame.setVisible(true);
+        });
         frame.setVisible(true);
+
     }
 }
